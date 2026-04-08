@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BisaTeratur - To-Do List Harian</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <meta name="description" content="Aplikasi To-Do List sederhana, modern, dan ramah pengguna Indonesia untuk produktivitas harian.">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="greeting-section">
+                <h1 class="app-logo">BisaTeratur</h1>
+                <h2 id="greeting">Selamat Pagi!</h2>
+                <p id="current-date">Senin, 06 April 2026</p>
+            </div>
+            <div class="stats-card">
+                <div class="stats-info">
+                    <span id="task-count">0 Tugas Tersisa</span>
+                    <div class="progress-container">
+                        <div id="progress-bar" class="progress-bar"></div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <section class="input-section">
+                <div class="input-group">
+                    <input type="text" id="todo-input" placeholder="Apa yang ingin kamu kerjakan hari ini?" autocomplete="off">
+                    <button id="add-btn" aria-label="Tambah Tugas">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    </button>
+                </div>
+                <div class="search-group">
+                    <input type="text" id="search-input" placeholder="Cari tugas..." autocomplete="off">
+                    <span class="search-icon">🔍</span>
+                </div>
+            </section>
+
+            <section class="list-section">
+                <div class="filter-group">
+                    <button class="filter-btn active" data-filter="all">Semua</button>
+                    <button class="filter-btn" data-filter="active">Belum</button>
+                    <button class="filter-btn" data-filter="completed">Selesai</button>
+                </div>
+                
+                <div class="date-filter-group">
+                    <label for="date-filter">Filter Tanggal:</label>
+                    <input type="date" id="date-filter" class="date-input">
+                    <button id="reset-date-btn" class="reset-btn" title="Reset Tanggal">✕</button>
+                </div>
+                
+                <ul id="todo-list">
+                    <!-- Task items will be injected here -->
+                </ul>
+
+                <div id="empty-state" class="empty-state">
+                    <div class="empty-icon">✨</div>
+                    <p>Wah, belum ada tugas nih. Yuk, mulai hari dengan produktif!</p>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
